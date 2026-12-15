@@ -787,26 +787,8 @@ const useWaUrl = () => {
 };
 
 /* ── DATA ─────────────────────────────────────────────────────── */
-// Inventario actualizado según master plan (rojo = vendido). Disponibles: 11, 13, 14, 35, 36.
+// Inventario actualizado según master plan (rojo = vendido). Disponibles: 14, 36, 38 (actualizado 2026-12-15).
 const LOTS = [{
-  id: 13,
-  name: "Lote 11",
-  price: "Consultar precio",
-  size: "5.159 m²",
-  tag: "Disponible",
-  zone: "Sector Central",
-  features: ["Agua y luz", "Acceso vial", "Entorno arborizado"],
-  bg: "#3D5C45"
-}, {
-  id: 14,
-  name: "Lote 13",
-  price: "Consultar precio",
-  size: "5.189 m²",
-  tag: "Disponible",
-  zone: "Sector Central",
-  features: ["Agua y luz", "Acceso vial", "Entorno arborizado"],
-  bg: "#5c3a22"
-}, {
   id: 3,
   name: "Lote 14",
   price: "Consultar precio",
@@ -816,15 +798,6 @@ const LOTS = [{
   features: ["Agua y luz", "Cerca de acceso principal", "Vista despejada"],
   bg: "#6B3D28"
 }, {
-  id: 10,
-  name: "Lote 35",
-  price: "Consultar precio",
-  size: "5.061 m²",
-  tag: "Disponible",
-  zone: "Sector Central",
-  features: ["Agua y luz", "Frente a boulevard interno", "Terreno regular"],
-  bg: "#3D5C45"
-}, {
   id: 11,
   name: "Lote 36",
   price: "Consultar precio",
@@ -833,11 +806,20 @@ const LOTS = [{
   zone: "Sector Central",
   features: ["Agua y luz", "Frente a boulevard interno", "Colinda con zona verde"],
   bg: "#8B5A3C"
+}, {
+  id: 38,
+  name: "Lote 38",
+  price: "Consultar precio",
+  size: "5.000 m²",
+  tag: "Disponible",
+  zone: "Sector Central",
+  features: ["Agua y luz", "Frente a boulevard interno", "Terreno regular"],
+  bg: "#5c3a22"
 }];
 
 /* ── FILTRO DE LOTES ─────────────────────────────────────────── */
 // Zonas reales del proyecto y buckets de tamaño derivados de los datos
-// reales (3.589 – 5.189 m²; usan "." como separador de miles).
+// reales (3.589 – 5.034 m²; usan "." como separador de miles).
 const ZONE_OPTS = ['Sector Norte', 'Sector Sur', 'Sector Central'];
 const SIZE_OPTS = ['Hasta 5.000 m²', '5.000–7.000 m²', 'Más de 7.000 m²'];
 // Convierte "5.155 m²" → 5155
@@ -1336,7 +1318,7 @@ const HeroCarousel = () => {
       fontSize: 14,
       color: 'var(--caoba-900)'
     }
-  }, "Lote 11 \u2014 5.159 m\xB2"), /*#__PURE__*/React.createElement("div", {
+  }, "Lote 36 — 5.034 m²"), /*#__PURE__*/React.createElement("div", {
     className: "tnum",
     style: {
       fontSize: 13,
@@ -2938,7 +2920,6 @@ const LOTS_GEO = {
   },
   {
     "type": "Feature",
-    "properties": {"lote":11,"estado":"disponible"},
     "geometry": {
       "type": "Polygon",
       "coordinates": [[[-85.258263, 10.507821], [-85.257412, 10.507679], [-85.257181, 10.507184], [-85.258317, 10.507461], [-85.258263, 10.507821]]]
@@ -2946,7 +2927,6 @@ const LOTS_GEO = {
   },
   {
     "type": "Feature",
-    "properties": {"lote":13,"estado":"disponible"},
     "geometry": {
       "type": "Polygon",
       "coordinates": [[[-85.258219, 10.508831], [-85.25795, 10.508927], [-85.257744, 10.508993], [-85.257661, 10.509007], [-85.257613, 10.508299], [-85.258192, 10.508359], [-85.258182, 10.508533], [-85.258198, 10.508698], [-85.258219, 10.508831]]]
@@ -2954,7 +2934,6 @@ const LOTS_GEO = {
   },
   {
     "type": "Feature",
-    "properties": {"lote":35,"estado":"disponible"},
     "geometry": {
       "type": "Polygon",
       "coordinates": [[[-85.259224, 10.509517], [-85.259068, 10.509502], [-85.258911, 10.509479], [-85.258766, 10.509433], [-85.258691, 10.509406], [-85.258639, 10.509378], [-85.258618, 10.50936], [-85.258546, 10.509299], [-85.258497, 10.509235], [-85.258427, 10.509137], [-85.258521, 10.509079], [-85.258667, 10.508995], [-85.25875, 10.508949], [-85.25882, 10.508895], [-85.258882, 10.508827], [-85.258938, 10.508751], [-85.259001, 10.508591], [-85.259224, 10.509517]]]
@@ -3018,7 +2997,7 @@ const LeafletMap = () => {
     // Lotes disponibles: georreferenciados a mano sobre el master plan (2026-09-04),
     // vía preview-mapa-setup.html. Cada feature disponible trae properties.lote — sin
     // mapeo por índice de array, así que reordenar LOTS_GEO.features ya no rompe nada.
-    // Inventario actualizado (master plan, rojo = vendido). Disponibles: 11, 13, 14, 35, 36.
+    // Inventario actualizado (master plan, rojo = vendido). Disponibles: 14, 36, 38 (actualizado 2026-12-15).
     // Nota Lote 14: el master plan trae DOS áreas para esta parcela — 7.067 m² (bruta,
     // confirmada 2026-09-04) y 3.589 m² (la que se muestra en LOTS, probablemente neta).
     // Polígono georreferenciado por el usuario sobre Google Satellite (mejor cobertura que
